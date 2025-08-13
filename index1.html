@@ -600,8 +600,8 @@
             const sortedDocs = docs.sort((a, b) => {
                 const tsA = a.data().timestamp;
                 const tsB = b.data().timestamp;
-                if (tsB === null) return -1;
-                if (tsA === null) return 1;
+                if (!tsB) return -1;
+                if (!tsA) return 1;
                 return tsB.toMillis() - tsA.toMillis();
             });
 
